@@ -3,7 +3,7 @@ const path = require('path')
 const url = require('url')
 const { existsSync, mkdirSync, readdirSync, unlinkSync, writeFileSync, readFileSync } = require('fs')
 const { execFile, execSync } = require('child_process');
-const wbmUsbDevice = require('wbm-usb-device')
+const wbmUsbDevice = require('@wbm-tek/wbm-usb-device')
 const tests = require('./tests')
 const { setBase, setToken, downloadFirmware, getLines, getLine } = require('@wbm-tek/version-manager')
 const bootLog = (message) => {
@@ -35,6 +35,18 @@ let firmwareCatalogUpdatedAt = null
 const JLINK_SOFT_KILL_GRACE_MS = 500
 const JLINK_KILL_TIMEOUT_MS = 2500
 const SHUTDOWN_FORCE_EXIT_MS = 5000
+const JLINK_RUN_TIMEOUT_MS = 45000
+let jlinkOperationBusy = false
+
+const armJLinkTimeout = (child, context) => {
+    const timer = setTimeout(() => {
+        bootLog('[JLink:' + context + '] Timed out pid=' + (child?.pid || 'unknown'))
+        terminateTrackedJLinkChild(child)
+    }, JLINK_RUN_TIMEOUT_MS)
+    const clear = () => clearTimeout(timer)
+    child.once('close', clear)
+    child.once('error', clear)
+}
 
 const truncateForLog = (text = '', max = 300) => {
     const clean = String(text || '').replace(/\s+/g, ' ').trim()
@@ -412,7 +424,7 @@ const getProgrammer = async () => {
 
         writeFileSync(pathToFile, 'ShowEmuList USB\r\nexit', 'utf8')
 
-        let child = execFile(pathToJLink, [...args], { cwd: workingDirectory })
+        let child = execFile(pathToJLink, [...args], { cwd: workingDirectory, stdio: ['ignore', 'pipe', 'pipe'] })
         trackJLinkChild(child, 'getProgrammer')
 
         child.stdout.on('data', (data) => {
@@ -443,6 +455,12 @@ const getProgrammer = async () => {
  * @param {string} filePath - Path to firmware file to program.
  */
 const loadFirmware = (filePath) => {
+    if (jlinkOperationBusy) {
+        sendToRenderer('jLinkProgress', 'J-Link is already busy')
+        sendToRenderer('programmingComplete')
+        return Promise.reject(['J-Link is already busy'])
+    }
+    jlinkOperationBusy = true
     sendToRenderer('programming')
     sendToRenderer('message', "Packaged resource path" + process.resourcesPath)
 
@@ -469,8 +487,16 @@ const loadFirmware = (filePath) => {
 
     //console.log('pathToFirm', pathToFirmware)
 
-    const boot = new Buffer.alloc(0x8000, readFileSync(pathToBoot))
-    const firm = new Buffer.alloc(0x38000, readFileSync(pathToFirmware))
+    let boot
+    let firm
+    try {
+        boot = new Buffer.alloc(0x8000, readFileSync(pathToBoot))
+        firm = new Buffer.alloc(0x38000, readFileSync(pathToFirmware))
+    } catch (error) {
+        jlinkOperationBusy = false
+        sendToRenderer('programmingComplete')
+        return Promise.reject(['FAILED: Could not read firmware or bootloader: ' + (error?.message || error)])
+    }
     firm[firm.length - 1] = 255;
     firm[firm.length - 2] = 0;
 
@@ -484,6 +510,7 @@ const loadFirmware = (filePath) => {
             if (child) {
                 untrackJLinkChild(child, reason)
             }
+            jlinkOperationBusy = false
             resolver(value)
         }
 
@@ -498,10 +525,11 @@ const loadFirmware = (filePath) => {
 
         sendToRenderer('jLinkProgress', "Programming MCU -- FW: " + path.parse(filePath).name)
         writeFileSync(pathToOutput, Buffer.concat([boot, firm]))
-        writeFileSync(pathToFile, 'loadFile "' + pathToOutput + '"\r\nUSB ' + programmerSerial + '\r\nrnh\r\nexit', 'utf8')
+        writeFileSync(pathToFile, 'USB ' + programmerSerial + '\r\nloadFile "' + pathToOutput + '"\r\nrnh\r\nexit', 'utf8')
 
-        let child = execFile(pathToJLink, [...args], { cwd: workingDirectory })
+        let child = execFile(pathToJLink, [...args], { cwd: workingDirectory, stdio: ['ignore', 'pipe', 'pipe'] })
         trackJLinkChild(child, 'loadFirmware')
+        armJLinkTimeout(child, 'loadFirmware')
 
         let sawScriptComplete = false
         let failureReason = null
@@ -664,6 +692,17 @@ const programAndTest = async (folder, firmwarePath = null) => {
         await loadFirmware(selectedFirmwarePath)
         console.log("Firmware Loaded")
 
+        // Make sure every connected WBM device that has not identified yet is being
+        // identified. The USB library reopens the port (re-asserting DTR) and resends
+        // "WBM ID REQ" until the board answers with its Model, so no replug is needed.
+        if (typeof wbmUsbDevice.reidentify === 'function') {
+            try {
+                await wbmUsbDevice.reidentify()
+            } catch (error) {
+                console.log('USB reidentify failed:', error?.message || error)
+            }
+        }
+
         // Wait for programmed device to be detected (retry up to 3 times — some boards
         // e.g. control panel take longer for the CDC stack to come up after a flash)
         console.log('Waiting for device to connect')
@@ -675,6 +714,13 @@ const programAndTest = async (folder, firmwarePath = null) => {
             } catch (e) {
                 if (waitAttempt === maxWaitAttempts) throw e
                 console.log(`waitForDevice attempt ${waitAttempt} timed out, retrying...`)
+                if (typeof wbmUsbDevice.reidentify === 'function') {
+                    try {
+                        await wbmUsbDevice.reidentify()
+                    } catch (error) {
+                        console.log('USB reidentify failed:', error?.message || error)
+                    }
+                }
                 sendToRenderer('jLinkProgress', `Waiting to detect Device (attempt ${waitAttempt + 1})`)
             }
         }
@@ -709,6 +755,11 @@ const programAndTest = async (folder, firmwarePath = null) => {
 
 const chipErase = async () => {
     return new Promise(async (resolve, reject) => {
+        if (jlinkOperationBusy) {
+            reject('J-Link is already busy')
+            return
+        }
+        jlinkOperationBusy = true
         let programmerSerial = null
         let settled = false
 
@@ -718,6 +769,7 @@ const chipErase = async () => {
             if (child) {
                 untrackJLinkChild(child, reason)
             }
+            jlinkOperationBusy = false
             resolver(value)
         }
 
@@ -753,13 +805,14 @@ const chipErase = async () => {
         sendToRenderer('message', pathToFile)
         sendToRenderer('message', workingDirectory)
 
-        writeFileSync(pathToFile, "erase\r\nUSB " + programmerSerial + "\r\nrnh\r\nexit", 'utf8')
+        writeFileSync(pathToFile, "USB " + programmerSerial + "\r\nerase\r\nrnh\r\nexit", 'utf8')
 
         console.log("Execute erase command")
         let outErr = 'CHIP ERASE ERROR'
         let stderrLog = ''
-        let child = execFile(pathToJLink, [...args], { cwd: workingDirectory })
+        let child = execFile(pathToJLink, [...args], { cwd: workingDirectory, stdio: ['ignore', 'pipe', 'pipe'] })
         trackJLinkChild(child, 'chipErase')
+        armJLinkTimeout(child, 'chipErase')
 
         child.stdout.on('data', (data) => {
             //sendToRenderer('jLinkProgress', data)

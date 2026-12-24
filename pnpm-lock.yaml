@@ -26,6 +26,9 @@ importers:
       '@wbm-tek/version-manager':
         specifier: ^0.0.82
         version: 0.0.82
+      '@wbm-tek/wbm-usb-device':
+        specifier: 0.2.64
+        version: 0.2.64
       electron-updater:
         specifier: ^6.8.11
         version: 6.8.11
@@ -41,9 +44,9 @@ importers:
       serialport:
         specifier: ^13.0.0
         version: 13.0.0
-      wbm-usb-device:
-        specifier: ^0.2.60
-        version: 0.2.60
+      usb:
+        specifier: 3.3.1
+        version: 3.3.1
       web-vitals:
         specifier: ^6.2.3
         version: 6.2.3
@@ -466,6 +469,66 @@ packages:
     resolution: {integrity: sha512-VikVyIydzTgljeRv24Tm3dC6OlUzV9maz6WNtXgNsXXqSWsLggZ5SiVRjnIOuPIscCxpV/8PszvRW2mpsVgKBA==}
     engines: {node: ^14.21.3 || >=16}
 
+  '@node-usb/usb-darwin-arm64@3.3.1':
+    resolution: {integrity: sha512-yq6emB/fECCLf6KA35IN3QHSooB/LeH/opciOcvjWb25h0dG04v+r7Hvb5LNtggn55WadjsdKmosAuP8nwM3XQ==}
+    engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@node-usb/usb-darwin-x64@3.3.1':
+    resolution: {integrity: sha512-DaFuz0QjcBzu7qwH1aJMAHmms78iCCGWP1uwbBxJQhC49Tx5RsTxmFLLM1bNUmrkJSgbl1PxfnRjRpjkzllLHQ==}
+    engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@node-usb/usb-linux-arm-gnueabihf@3.3.1':
+    resolution: {integrity: sha512-91zRBIBFgmp+7QLf/rz+0wyk3jEhgpB4cxAkuRea6dXn/CKGhWM8tfRQl2tqEW7GA/TR3cKIH4D7CFL8ZWMawg==}
+    engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
+    cpu: [arm]
+    os: [linux]
+
+  '@node-usb/usb-linux-arm64-gnu@3.3.1':
+    resolution: {integrity: sha512-F4UlioWQQzuFzJxax08c9uIBbc/OO9bY2ozYYpf5LO87cwb81II9DhodHNvmPZBOLlAgRicx5Et8wdy5ZbQcbQ==}
+    engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
+    cpu: [arm64]
+    os: [linux]
+
+  '@node-usb/usb-linux-arm64-musl@3.3.1':
+    resolution: {integrity: sha512-3WCCbcukVE2d3+GUyr+c311CcIJ6mfLNp42hDgxypMkZU5+YRZMO9MhrJX/1egc1Mc8AX3pyhAl8o1CoWr8e6A==}
+    engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
+    cpu: [arm64]
+    os: [linux]
+
+  '@node-usb/usb-linux-x64-gnu@3.3.1':
+    resolution: {integrity: sha512-UfLE8eu3D9f2JH29lSIB940S+MpLYJKQNizxXRnkDXTA/xFaO2RzO6s7kqDoTrw7y2dr9uRpEzzb3AKkO9mOQg==}
+    engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
+    cpu: [x64]
+    os: [linux]
+
+  '@node-usb/usb-linux-x64-musl@3.3.1':
+    resolution: {integrity: sha512-SFf9F0rikvJxvxENT55UEsTuJPwceeURULxbSfNwYmRbzxAg3CzntuJ75VCZhRR4aDmSfxn0SPFPW7eNDdv6IA==}
+    engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
+    cpu: [x64]
+    os: [linux]
+
+  '@node-usb/usb-win32-arm64-msvc@3.3.1':
+    resolution: {integrity: sha512-qJOIHIV3OMUZC8FZ6MZzrEPGuQJtN/glcjKrJ1RjPDQx1u70/jlge6jb4XDv52MAYwtlzaDeQPmXqNYaPoMyGQ==}
+    engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@node-usb/usb-win32-ia32-msvc@3.3.1':
+    resolution: {integrity: sha512-pE0yVmBw0g+HfBGkfhNI2EcdVav0OoeWJIW4HVFlvNyY/5QJmLbeJFGHaeYZQiFXsmZZtWdcaoo/yrOvT8C5hg==}
+    engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
+    cpu: [ia32]
+    os: [win32]
+
+  '@node-usb/usb-win32-x64-msvc@3.3.1':
+    resolution: {integrity: sha512-sTOsmjOG1bnRhNatWFoEuVBY32NReF5WxmeAZTVE8i5YWmU5r+Kkjvg2tAZvEarDHiJA9/jEZf3NHZcNKl3hJw==}
+    engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
+    cpu: [x64]
+    os: [win32]
+
   '@oxc-project/types@0.156.0':
     resolution: {integrity: sha512-1Duyg48TdJNdyhEB8Xn1L36bT9Pv6GUtlKjHxOys8xkaF/rQq3XJE+bAurSK/AgIz5mGFsb77cn9Pb20+WCScw==}
 
@@ -690,10 +753,6 @@ packages:
     resolution: {integrity: sha512-HAFzGhk9OuFMpuor7aT5G1ChPgn5qSsklTFOTUX72Rl6p0xwcSVsRtG/xaGp6bxpN7fI9D/S8THLBWbBgS6ldw==}
     engines: {node: '>=12.0.0'}
 
-  '@serialport/bindings-cpp@10.8.0':
-    resolution: {integrity: sha512-OMQNJz5kJblbmZN5UgJXLwi2XNtVLxSKmq5VyWuXQVsUIJD4l9UGHnLPqM5LD9u3HPZgDI5w7iYN7gxkQNZJUw==}
-    engines: {node: '>=12.17.0 <13.0 || >=14.0.0'}
-
   '@serialport/bindings-cpp@13.0.0':
     resolution: {integrity: sha512-r25o4Bk/vaO1LyUfY/ulR6hCg/aWiN6Wo2ljVlb4Pj5bqWGcSRC4Vse4a9AcapuAu/FeBzHCbKMvRQeCuKjzIQ==}
     engines: {node: '>=18.0.0'}
@@ -702,25 +761,13 @@ packages:
     resolution: {integrity: sha512-CJaUd5bLvtM9c5dmO9rPBHPXTa9R2UwpkJ0wdh9JCYcbrPWsKz+ErvR0hBLeo7NPeiFdjFO4sonRljiw4d2XiA==}
     engines: {node: ^12.22 || ^14.13 || >=16}
 
-  '@serialport/parser-byte-length@10.5.0':
-    resolution: {integrity: sha512-eHhr4lHKboq1OagyaXAqkemQ1XyoqbLQC8XJbvccm95o476TmEdW5d7AElwZV28kWprPW68ZXdGF2VXCkJgS2w==}
-    engines: {node: '>=12.0.0'}
-
   '@serialport/parser-byte-length@13.0.0':
     resolution: {integrity: sha512-32yvqeTAqJzAEtX5zCrN1Mej56GJ5h/cVFsCDPbF9S1ZSC9FWjOqNAgtByseHfFTSTs/4ZBQZZcZBpolt8sUng==}
     engines: {node: '>=20.0.0'}
 
-  '@serialport/parser-cctalk@10.5.0':
-    resolution: {integrity: sha512-Iwsdr03xmCKAiibLSr7b3w6ZUTBNiS+PwbDQXdKU/clutXjuoex83XvsOtYVcNZmwJlVNhAUbkG+FJzWwIa4DA==}
-    engines: {node: '>=12.0.0'}
-
   '@serialport/parser-cctalk@13.0.0':
     resolution: {integrity: sha512-RErAe57g9gvnlieVYGIn1xymb1bzNXb2QtUQd14FpmbQQYlcrmuRnJwKa1BgTCujoCkhtaTtgHlbBWOxm8U2uA==}
     engines: {node: '>=20.0.0'}
-
-  '@serialport/parser-delimiter@10.5.0':
-    resolution: {integrity: sha512-/uR/yT3jmrcwnl2FJU/2ySvwgo5+XpksDUR4NF/nwTS5i3CcuKS+FKi/tLzy1k8F+rCx5JzpiK+koqPqOUWArA==}
-    engines: {node: '>=12.0.0'}
 
   '@serialport/parser-delimiter@12.0.0':
     resolution: {integrity: sha512-gu26tVt5lQoybhorLTPsH2j2LnX3AOP2x/34+DUSTNaUTzu2fBXw+isVjQJpUBFWu6aeQRZw5bJol5X9Gxjblw==}
@@ -730,25 +777,13 @@ packages:
     resolution: {integrity: sha512-Qqyb0FX1avs3XabQqNaZSivyVbl/yl0jywImp7ePvfZKLwx7jBZjvL+Hawt9wIG6tfq6zbFM24vzCCK7REMUig==}
     engines: {node: '>=20.0.0'}
 
-  '@serialport/parser-inter-byte-timeout@10.5.0':
-    resolution: {integrity: sha512-WPvVlSx98HmmUF9jjK6y9mMp3Wnv6JQA0cUxLeZBgS74TibOuYG3fuUxUWGJALgAXotOYMxfXSezJ/vSnQrkhQ==}
-    engines: {node: '>=12.0.0'}
-
   '@serialport/parser-inter-byte-timeout@13.0.0':
     resolution: {integrity: sha512-a0w0WecTW7bD2YHWrpTz1uyiWA2fDNym0kjmPeNSwZ2XCP+JbirZt31l43m2ey6qXItTYVuQBthm75sPVeHnGA==}
     engines: {node: '>=20.0.0'}
 
-  '@serialport/parser-packet-length@10.5.0':
-    resolution: {integrity: sha512-jkpC/8w4/gUBRa2Teyn7URv1D7T//0lGj27/4u9AojpDVXsR6dtdcTG7b7dNirXDlOrSLvvN7aS5/GNaRlEByw==}
-    engines: {node: '>=8.6.0'}
-
   '@serialport/parser-packet-length@13.0.0':
     resolution: {integrity: sha512-60ZDDIqYRi0Xs2SPZUo4Jr5LLIjtb+rvzPKMJCohrO6tAqSDponcNpcB1O4W21mKTxYjqInSz+eMrtk0LLfZIg==}
     engines: {node: '>=8.6.0'}
-
-  '@serialport/parser-readline@10.5.0':
-    resolution: {integrity: sha512-0aXJknodcl94W9zSjvU+sLdXiyEG2rqjQmvBWZCr8wJZjWEtv3RgrnYiWq4i2OTOyC8C/oPK8ZjpBjQptRsoJQ==}
-    engines: {node: '>=12.0.0'}
 
   '@serialport/parser-readline@12.0.0':
     resolution: {integrity: sha512-O7cywCWC8PiOMvo/gglEBfAkLjp/SENEML46BXDykfKP5mTPM46XMaX1L0waWU6DXJpBgjaL7+yX6VriVPbN4w==}
@@ -758,41 +793,21 @@ packages:
     resolution: {integrity: sha512-dov3zYoyf0dt1Sudd1q42VVYQ4WlliF0MYvAMA3MOyiU1IeG4hl0J6buBA2w4gl3DOCC05tGgLDN/3yIL81gsA==}
     engines: {node: '>=20.0.0'}
 
-  '@serialport/parser-ready@10.5.0':
-    resolution: {integrity: sha512-QIf65LTvUoxqWWHBpgYOL+soldLIIyD1bwuWelukem2yDZVWwEjR288cLQ558BgYxH4U+jLAQahhqoyN1I7BaA==}
-    engines: {node: '>=12.0.0'}
-
   '@serialport/parser-ready@13.0.0':
     resolution: {integrity: sha512-JNUQA+y2Rfs4bU+cGYNqOPnNMAcayhhW+XJZihSLQXOHcZsFnOa2F9YtMg9VXRWIcnHldHYtisp62Etjlw24bw==}
     engines: {node: '>=20.0.0'}
-
-  '@serialport/parser-regex@10.5.0':
-    resolution: {integrity: sha512-9jnr9+PCxRoLjtGs7uxwsFqvho+rxuJlW6ZWSB7oqfzshEZWXtTJgJRgac/RuLft4hRlrmRz5XU40i3uoL4HKw==}
-    engines: {node: '>=12.0.0'}
 
   '@serialport/parser-regex@13.0.0':
     resolution: {integrity: sha512-m7HpIf56G5XcuDdA3DB34Z0pJiwxNRakThEHjSa4mG05OnWYv0IG8l2oUyYfuGMowQWaVnQ+8r+brlPxGVH+eA==}
     engines: {node: '>=20.0.0'}
 
-  '@serialport/parser-slip-encoder@10.5.0':
-    resolution: {integrity: sha512-wP8m+uXQdkWSa//3n+VvfjLthlabwd9NiG6kegf0fYweLWio8j4pJRL7t9eTh2Lbc7zdxuO0r8ducFzO0m8CQw==}
-    engines: {node: '>=12.0.0'}
-
   '@serialport/parser-slip-encoder@13.0.0':
     resolution: {integrity: sha512-fUHZEExm6izJ7rg0A1yjXwu4sOzeBkPAjDZPfb+XQoqgtKAk+s+HfICiYn7N2QU9gyaeCO8VKgWwi+b/DowYOg==}
     engines: {node: '>=20.0.0'}
 
-  '@serialport/parser-spacepacket@10.5.0':
-    resolution: {integrity: sha512-BEZ/HAEMwOd8xfuJSeI/823IR/jtnThovh7ils90rXD4DPL1ZmrP4abAIEktwe42RobZjIPfA4PaVfyO0Fjfhg==}
-    engines: {node: '>=12.0.0'}
-
   '@serialport/parser-spacepacket@13.0.0':
     resolution: {integrity: sha512-DoXJ3mFYmyD8X/8931agJvrBPxqTaYDsPoly9/cwQSeh/q4EjQND9ySXBxpWz5WcpyCU4jOuusqCSAPsbB30Eg==}
     engines: {node: '>=20.0.0'}
-
-  '@serialport/stream@10.5.0':
-    resolution: {integrity: sha512-gbcUdvq9Kyv2HsnywS7QjnEB28g+6OGB5Z8TLP7X+UPpoMIWoUsoQIq5Kt0ZTgMoWn3JGM2lqwTsSHF+1qhniA==}
-    engines: {node: '>=12.0.0'}
 
   '@serialport/stream@13.0.0':
     resolution: {integrity: sha512-F7xLJKsjGo2WuEWMSEO1SimRcOA+WtWICsY13r0ahx8s2SecPQH06338g28OT7cW7uRXI7oEQAk62qh5gHJW3g==}
@@ -1003,6 +1018,9 @@ packages:
 
   '@wbm-tek/version-manager@0.0.82':
     resolution: {integrity: sha1-hFX6Qq9nWkeJpwmQ6Aozc7VfTEo=, tarball: https://api.wbmtek.com/api/npm/download?id=a6e3bbec-4290-412d-ab1c-0e6df308440b}
+
+  '@wbm-tek/wbm-usb-device@0.2.64':
+    resolution: {integrity: sha1-3z2oa9XZYneV4/LywQ0gngoZdhc=, tarball: https://api.wbmtek.com/api/npm/download?id=1aa176e9-ac4f-4966-b701-971fa97caa96}
 
   '@xmldom/xmldom@0.8.15':
     resolution: {integrity: sha512-/5NV/vDALVFDXgLmfsy9TRCBlKwO2LNBFzpzvb9iIj+jR+eSc6DLYYvVOdivT/jm7MtU6TebYuRmzEOI7w40UA==}
@@ -1956,15 +1974,8 @@ packages:
     resolution: {integrity: sha512-kg6gYHoM3asqVgzjneZMQkNaTAfOqa6RY1GoRbyjRAa1isp7bonxDff3J7doGWy+zU48GqqvUT/h0YG+9QsKbw==}
     engines: {node: '>=22.12.0'}
 
-  node-addon-api@5.1.0:
-    resolution: {integrity: sha512-eh0GgfEkpnoWDq+VY8OyvYhFEzBk6jIYbRKdIlyTiAXIVJ8PyBaKb0rp7oDtoddbdoHWhq8wwr+XZ81F1rpNdA==}
-
   node-addon-api@8.3.0:
     resolution: {integrity: sha512-8VOpLHFrOQlAH+qA0ZzuGRlALRA6/LVh8QJldbrC4DY0hXoMP0l4Acq8TzFC018HztWiRqyCEj2aTWY2UvnJUg==}
-    engines: {node: ^18 || ^20 || >= 21}
-
-  node-addon-api@8.9.2:
-    resolution: {integrity: sha512-VijLXbi3UACN69I0JVXJsX4tjACjNoQDgv2gTF6sx2wWEi8tkSg2eX8p5gSIFi8z2+DL3oHmY6OyKce38SDolg==}
     engines: {node: ^18 || ^20 || >= 21}
 
   node-api-version@0.2.1:
@@ -2256,10 +2267,6 @@ packages:
     resolution: {integrity: sha512-8I8TjW5KMOKsZQTvoxjuSIa7foAwPWGOts+6o7sgjz41/qMD9VQHEDxi6PBvK2l0MXUmqZyNpUK+T2tQaaElvw==}
     engines: {node: '>=10'}
 
-  serialport@10.5.0:
-    resolution: {integrity: sha512-7OYLDsu5i6bbv3lU81pGy076xe0JwpK6b49G6RjNvGibstUqQkI+I3/X491yBGtf4gaqUdOgoU1/5KZ/XxL4dw==}
-    engines: {node: '>=12.0.0'}
-
   serialport@13.0.0:
     resolution: {integrity: sha512-PHpnTd8isMGPfFTZNCzOZp9m4mAJSNWle9Jxu6BPTcWq7YXl5qN7tp8Sgn0h+WIGcD6JFz5QDgixC2s4VW7vzg==}
     engines: {node: '>=20.0.0'}
@@ -2408,9 +2415,9 @@ packages:
   uri-js@4.4.1:
     resolution: {integrity: sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==}
 
-  usb@2.19.2:
-    resolution: {integrity: sha512-uBrNQO5H1LLlMOpt37lzj77GdIxOLM841CLHdmqteWDNQ9jv86kE/sFmNRcr3kH92wILuu0OSTPx0WUjwig8dQ==}
-    engines: {node: '>=12.22.0 <13.0 || >=14.17.0'}
+  usb@3.3.1:
+    resolution: {integrity: sha512-iNPU3dYXOzage4WSKbcrwvcygIm+H6m2JeJvK3Dh6i8CXXGj6STRykofqL4sQTbB6aiZmzXfM/yseIALZNQr0w==}
+    engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
 
   utf8-byte-length@1.0.5:
     resolution: {integrity: sha512-Xn0w3MtiQ6zoz2vFyUVruaCL53O/DwUvkEeOvj+uulMm0BkUGYWmBYVyElqZaSLhY6ZD0ulfU3aBra2aVT4xfA==}
@@ -2460,9 +2467,6 @@ packages:
         optional: true
       yaml:
         optional: true
-
-  wbm-usb-device@0.2.60:
-    resolution: {integrity: sha512-Jid7ivuRHxl/PoJiJuwJe7osnOiWIkHg7rX9rKyPab5liWZE6rvcmD8BXbTwKhbvpl58IhRdkkVG8j1T9sWleA==}
 
   web-vitals@6.2.3:
     resolution: {integrity: sha512-Dmy+vdO1UPMqXiAtZSNayhl4f794Bxfd94W4HIj2HlYtczEQfEOon969memlcpcHrTuOKLa5baFjX7WbgmOq+A==}
@@ -3045,6 +3049,36 @@ snapshots:
 
   '@noble/hashes@1.8.2': {}
 
+  '@node-usb/usb-darwin-arm64@3.3.1':
+    optional: true
+
+  '@node-usb/usb-darwin-x64@3.3.1':
+    optional: true
+
+  '@node-usb/usb-linux-arm-gnueabihf@3.3.1':
+    optional: true
+
+  '@node-usb/usb-linux-arm64-gnu@3.3.1':
+    optional: true
+
+  '@node-usb/usb-linux-arm64-musl@3.3.1':
+    optional: true
+
+  '@node-usb/usb-linux-x64-gnu@3.3.1':
+    optional: true
+
+  '@node-usb/usb-linux-x64-musl@3.3.1':
+    optional: true
+
+  '@node-usb/usb-win32-arm64-msvc@3.3.1':
+    optional: true
+
+  '@node-usb/usb-win32-ia32-msvc@3.3.1':
+    optional: true
+
+  '@node-usb/usb-win32-x64-msvc@3.3.1':
+    optional: true
+
   '@oxc-project/types@0.156.0': {}
 
   '@oxc-project/types@0.163.0': {}
@@ -3186,16 +3220,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@serialport/bindings-cpp@10.8.0':
-    dependencies:
-      '@serialport/bindings-interface': 1.2.2
-      '@serialport/parser-readline': 10.5.0
-      debug: 4.4.3
-      node-addon-api: 5.1.0
-      node-gyp-build: 4.8.4
-    transitivePeerDependencies:
-      - supports-color
-
   '@serialport/bindings-cpp@13.0.0':
     dependencies:
       '@serialport/bindings-interface': 1.2.2
@@ -3208,31 +3232,17 @@ snapshots:
 
   '@serialport/bindings-interface@1.2.2': {}
 
-  '@serialport/parser-byte-length@10.5.0': {}
-
   '@serialport/parser-byte-length@13.0.0': {}
 
-  '@serialport/parser-cctalk@10.5.0': {}
-
   '@serialport/parser-cctalk@13.0.0': {}
-
-  '@serialport/parser-delimiter@10.5.0': {}
 
   '@serialport/parser-delimiter@12.0.0': {}
 
   '@serialport/parser-delimiter@13.0.0': {}
 
-  '@serialport/parser-inter-byte-timeout@10.5.0': {}
-
   '@serialport/parser-inter-byte-timeout@13.0.0': {}
 
-  '@serialport/parser-packet-length@10.5.0': {}
-
   '@serialport/parser-packet-length@13.0.0': {}
-
-  '@serialport/parser-readline@10.5.0':
-    dependencies:
-      '@serialport/parser-delimiter': 10.5.0
 
   '@serialport/parser-readline@12.0.0':
     dependencies:
@@ -3242,28 +3252,13 @@ snapshots:
     dependencies:
       '@serialport/parser-delimiter': 13.0.0
 
-  '@serialport/parser-ready@10.5.0': {}
-
   '@serialport/parser-ready@13.0.0': {}
-
-  '@serialport/parser-regex@10.5.0': {}
 
   '@serialport/parser-regex@13.0.0': {}
 
-  '@serialport/parser-slip-encoder@10.5.0': {}
-
   '@serialport/parser-slip-encoder@13.0.0': {}
 
-  '@serialport/parser-spacepacket@10.5.0': {}
-
   '@serialport/parser-spacepacket@13.0.0': {}
-
-  '@serialport/stream@10.5.0':
-    dependencies:
-      '@serialport/bindings-interface': 1.2.2
-      debug: 4.4.3
-    transitivePeerDependencies:
-      - supports-color
 
   '@serialport/stream@13.0.0':
     dependencies:
@@ -3405,6 +3400,8 @@ snapshots:
       vite: 8.4.5(@types/node@26.6.12)(jiti@2.7.0)
 
   '@wbm-tek/version-manager@0.0.82': {}
+
+  '@wbm-tek/wbm-usb-device@0.2.64': {}
 
   '@xmldom/xmldom@0.8.15': {}
 
@@ -4489,11 +4486,7 @@ snapshots:
     dependencies:
       semver: 7.7.4
 
-  node-addon-api@5.1.0: {}
-
   node-addon-api@8.3.0: {}
-
-  node-addon-api@8.9.2: {}
 
   node-api-version@0.2.1:
     dependencies:
@@ -4803,25 +4796,6 @@ snapshots:
       type-fest: 0.13.1
     optional: true
 
-  serialport@10.5.0:
-    dependencies:
-      '@serialport/binding-mock': 10.2.2
-      '@serialport/bindings-cpp': 10.8.0
-      '@serialport/parser-byte-length': 10.5.0
-      '@serialport/parser-cctalk': 10.5.0
-      '@serialport/parser-delimiter': 10.5.0
-      '@serialport/parser-inter-byte-timeout': 10.5.0
-      '@serialport/parser-packet-length': 10.5.0
-      '@serialport/parser-readline': 10.5.0
-      '@serialport/parser-ready': 10.5.0
-      '@serialport/parser-regex': 10.5.0
-      '@serialport/parser-slip-encoder': 10.5.0
-      '@serialport/parser-spacepacket': 10.5.0
-      '@serialport/stream': 10.5.0
-      debug: 4.4.3
-    transitivePeerDependencies:
-      - supports-color
-
   serialport@13.0.0:
     dependencies:
       '@serialport/binding-mock': 10.2.2
@@ -5000,11 +4974,20 @@ snapshots:
     dependencies:
       punycode: 2.3.1
 
-  usb@2.19.2:
+  usb@3.3.1:
     dependencies:
       '@types/w3c-web-usb': 1.0.14
-      node-addon-api: 8.9.2
-      node-gyp-build: 4.8.4
+    optionalDependencies:
+      '@node-usb/usb-darwin-arm64': 3.3.1
+      '@node-usb/usb-darwin-x64': 3.3.1
+      '@node-usb/usb-linux-arm-gnueabihf': 3.3.1
+      '@node-usb/usb-linux-arm64-gnu': 3.3.1
+      '@node-usb/usb-linux-arm64-musl': 3.3.1
+      '@node-usb/usb-linux-x64-gnu': 3.3.1
+      '@node-usb/usb-linux-x64-musl': 3.3.1
+      '@node-usb/usb-win32-arm64-msvc': 3.3.1
+      '@node-usb/usb-win32-ia32-msvc': 3.3.1
+      '@node-usb/usb-win32-x64-msvc': 3.3.1
 
   utf8-byte-length@1.0.5: {}
 
@@ -5022,13 +5005,6 @@ snapshots:
       fsevents: 2.3.3
       jiti: 2.7.0
       napi-windows-process-start-time: 0.1.0
-
-  wbm-usb-device@0.2.60:
-    dependencies:
-      serialport: 10.5.0
-      usb: 2.19.2
-    transitivePeerDependencies:
-      - supports-color
 
   web-vitals@6.2.3: {}
 

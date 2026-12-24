@@ -16,7 +16,7 @@ module.exports = defineConfig({
                 external: [
                     'electron',
                     'serialport',
-                    'wbm-usb-device',
+                    '@wbm-tek/wbm-usb-device',
                     '@wbm-tek/version-manager',
                     'electron-updater'
                 ]
